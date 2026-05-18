@@ -1,0 +1,52 @@
+{# templates/student_rent_hostels.html #}
+{% extends "base.html" %}
+
+{% block title %}Rent Hostel - Sammidoh University{% endblock %}
+
+{% block content %}
+<h1 style="color: var(--primary-blue); margin-bottom: 2rem;">Hostel Accommodation</h1>
+
+{% if existing_booking %}
+<div class="card" style="background: #d1fae5;">
+    <h3>Your Current Booking</h3>
+    <p><strong>Hostel:</strong> {{ existing_booking.hostel_name }}</p>
+    <p><strong>Semester:</strong> {{ existing_booking.semester }}</p>
+    <p><strong>Rent Amount:</strong> KES {{ "{:,.2f}".format(existing_booking.rent_amount) }}</p>
+    <p><strong>Status:</strong> Active</p>
+</div>
+{% else %}
+<div class="card">
+    <h3>Available Hostels</h3>
+    <form method="POST">
+        <div class="form-group">
+            <label>Select Hostel</label>
+            <select name="hostel_name" required>
+                {% for hostel in hostels %}
+                <option value="{{ hostel.name }}">{{ hostel.name }} - KES {{ "{:,.2f}".format(hostel.rent) }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label>Rent Amount (KES)</label>
+            <input type="number" name="rent_amount" readonly style="background: #f3f4f6;" value="25000">
+            <small>Amount will be added to your fee statement</small>
+        </div>
+        
+        <div class="form-group">
+            <label>Semester</label>
+            <select name="semester" required>
+                <option>Year 1 Semester 1</option>
+                <option>Year 1 Semester 2</option>
+                <option>Year 2 Semester 1</option>
+                <option>Year 2 Semester 2</option>
+            </select>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Book Now</button>
+    </form>
+</div>
+{% endif %}
+
+<a href="{{ url_for('student_dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
+{% endblock %}

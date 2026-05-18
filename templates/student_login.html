@@ -1,0 +1,31 @@
+{# templates/student_login.html #}
+{% extends "base.html" %}
+
+{% block title %}Student Login - Sammidoh University{% endblock %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 0 auto;">
+    <div class="card">
+        <h2 style="color: var(--primary-blue); text-align: center; margin-bottom: 2rem;">Student Portal Login</h2>
+        
+        <form method="POST">
+            <div class="form-group">
+                <label>Registration Number</label>
+                <input type="text" name="reg_no" placeholder="e.g., S001" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter your password" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+        </form>
+        
+        <div style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem;">
+            <p>Demo Credentials: <strong>S001</strong> / <strong>student123</strong></p>
+            <p><a href="#" style="color: var(--secondary-blue);">Forgot Password?</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

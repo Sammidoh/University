@@ -1,0 +1,43 @@
+{# templates/student_pay_fees.html #}
+{% extends "base.html" %}
+
+{% block title %}Pay Fees - Sammidoh University{% endblock %}
+
+{% block content %}
+<h1 style="color: var(--primary-blue); margin-bottom: 2rem;">Fee Payment</h1>
+
+<div class="card">
+    <form method="POST">
+        <div class="form-group">
+            <label>Amount (KES)</label>
+            <input type="number" name="amount" step="0.01" required placeholder="Enter amount to pay">
+        </div>
+        
+        <div class="form-group">
+            <label>Payment Reference / Description</label>
+            <input type="text" name="description" placeholder="e.g., Semester 1 Fees">
+        </div>
+        
+        <div class="form-group">
+            <label>Payment Method</label>
+            <select required>
+                <option>M-Pesa Paybill (Business Number 123456)</option>
+                <option>Bank Transfer - Equity Bank</option>
+                <option>Visa/Mastercard</option>
+            </select>
+            <small style="display: block; margin-top: 0.5rem;">Demo: Enter amount and click submit to record payment</small>
+        </div>
+        
+        <button type="submit" class="btn btn-success">Submit Payment</button>
+    </form>
+</div>
+
+<div class="card" style="background: var(--light-blue);">
+    <h3>M-Pesa Paybill Details</h3>
+    <p><strong>Business Number:</strong> 123456</p>
+    <p><strong>Account Number:</strong> Your Registration Number ({{ session.get('reg_no', 'S001') }})</p>
+    <p>After payment, the transaction will be reflected in your financial statement.</p>
+</div>
+
+<a href="{{ url_for('student_dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
+{% endblock %}

@@ -1,0 +1,34 @@
+{# templates/courses.html #}
+{% extends "base.html" %}
+
+{% block title %}Courses - Sammidoh University{% endblock %}
+
+{% block content %}
+<h1 style="color: var(--primary-blue); margin-bottom: 2rem;">All Courses & Requirements</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>School</th>
+            <th>Course Name</th>
+            <th>Minimum Requirements</th>
+            <th>Cost (KES)</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for course in courses %}
+        <tr>
+            <td data-label="School">{{ course.school_name }}</td>
+            <td data-label="Course">{{ course.course_name }}</td>
+            <td data-label="Requirements">{{ course.min_requirements }}</td>
+            <td data-label="Cost">{{ "{:,.2f}".format(course.cost_kes) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="card" style="margin-top: 2rem; background: var(--light-blue);">
+    <h3>Scholarships & Financial Aid</h3>
+    <p>We offer merit-based scholarships and flexible payment plans. Contact the financial aid office for more information.</p>
+</div>
+{% endblock %}

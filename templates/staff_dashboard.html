@@ -1,0 +1,72 @@
+{# templates/staff_dashboard.html #}
+{% extends "base.html" %}
+
+{% block title %}Staff Dashboard - Sammidoh University{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1 style="color: var(--primary-blue);">Welcome, {{ staff.staff_name }}</h1>
+    <a href="{{ url_for('staff_logout') }}" class="btn btn-danger">Logout & Clock Out</a>
+</div>
+
+<div class="card">
+    <h3>Staff Information</h3>
+    <p><strong>Unique Number:</strong> {{ staff.unique_number }}</p>
+    <p><strong>Current Status:</strong> 
+        {% if current_attendance and current_attendance.logout_time is none %}
+        <span style="color: #10b981;">✅ Clocked In</span>
+        {% else %}
+        <span style="color: #ef4444;">❌ Clocked Out</span>
+        {% endif %}
+    </p>
+    {% if current_attendance and current_attendance.logout_time is none %}
+    <a href="{{ url_for('staff_clock_out') }}" class="btn btn-danger">Clock Out</a>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3>Today's Attendance</h3>
+    {% if current_attendance %}
+    <p>Login Time: {{ current_attendance.login_time.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+    <p>Logout Time: {{ current_attendance.logout_time.strftime('%Y-%m-%d %H:%M:%S') if current_attendance.logout_time else 'Not clocked out yet' }}</p>
+    {% else %}
+    <p>No attendance record for today. Please login to clock in.</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3>Attendance History</h3>
+    {% if attendance_history %}
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Login Time</th>
+                <th>Logout Time</th>
+                <th>Hours Worked</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in attendance_history %}
+            <tr>
+                <td data-label="Date">{{ record.login_time.strftime('%Y-%m-%d') }}</td>
+                <td data-label="Login">{{ record.login_time.strftime('%H:%M:%S') }}</td>
+                <td data-label="Logout">{{ record.logout_time.strftime('%H:%M:%S') if record.logout_time else 'Active' }}</td>
+                <td data-label="Hours">
+                    {% if record.logout_time %}
+                    {{ ((record.logout_time - record.login_time).total_seconds() / 3600)|round(1) }} hrs
+                    {% else %}
+                    -
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No attendance history found.</p>
+    {% endif %}
+</div>
+
+<a href="{{ url_for('index') }}" class="btn btn-primary">Back to Home</a>
+{% endblock %}

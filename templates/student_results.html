@@ -1,0 +1,40 @@
+{# templates/student_results.html #}
+{% extends "base.html" %}
+
+{% block title %}My Results - Sammidoh University{% endblock %}
+
+{% block content %}
+<h1 style="color: var(--primary-blue); margin-bottom: 2rem;">Academic Results</h1>
+
+{% if results %}
+<table>
+    <thead>
+        <tr>
+            <th>Subject</th>
+            <th>Grade</th>
+            <th>Semester</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for result in results %}
+        <tr>
+            <td data-label="Subject">{{ result.subject_name }}</td>
+            <td data-label="Grade">{{ result.grade }}</td>
+            <td data-label="Semester">{{ result.semester }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<div class="card" style="margin-top: 1rem; background: var(--light-blue);">
+    <p><strong>Performance Summary:</strong> Your GPA is calculated at the end of each semester.</p>
+</div>
+{% else %}
+<div class="card">
+    <p>No results available yet. Please check back after examinations.</p>
+</div>
+{% endif %}
+
+<div style="margin-top: 1rem;">
+    <a href="{{ url_for('student_dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
+</div>
+{% endblock %}

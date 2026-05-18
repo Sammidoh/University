@@ -1,0 +1,41 @@
+{# templates/student_dashboard.html #}
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard - Sammidoh University{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1 style="color: var(--primary-blue);">Welcome, {{ student.name }}</h1>
+    <a href="{{ url_for('student_logout') }}" class="btn btn-danger">Logout</a>
+</div>
+
+<div class="card">
+    <h3>Student Details</h3>
+    <p><strong>Registration Number:</strong> {{ student.reg_no }}</p>
+    <p><strong>Email:</strong> {{ student.email }}</p>
+    <p><strong>Course:</strong> {{ student.course_name }}</p>
+    <p><strong>Current Balance:</strong> KES {{ "{:,.2f}".format(balance) }}</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+    <a href="{{ url_for('student_results') }}" class="card" style="text-decoration: none; text-align: center;">
+        <h3>📊 View Results</h3>
+        <p>Check your academic performance</p>
+    </a>
+    
+    <a href="{{ url_for('student_pay_fees') }}" class="card" style="text-decoration: none; text-align: center;">
+        <h3>💰 Pay Fees</h3>
+        <p>Make fee payments online</p>
+    </a>
+    
+    <a href="{{ url_for('student_rent_hostels') }}" class="card" style="text-decoration: none; text-align: center;">
+        <h3>🏠 Rent Hostel</h3>
+        <p>Book university accommodation</p>
+    </a>
+    
+    <a href="{{ url_for('student_financial_statement') }}" class="card" style="text-decoration: none; text-align: center;">
+        <h3>📄 Financial Statement</h3>
+        <p>View all transactions and balance</p>
+    </a>
+</div>
+{% endblock %}
